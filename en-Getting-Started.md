@@ -2,7 +2,7 @@
 
 # Installation & 1-Minute Setup
 
-This guide covers installing **Lumen v0.12.0** on **macOS** and **Windows**, live 8-language UI switching, the 3-step first-run onboarding card, macOS System Permissions center, Windows standalone `Win`/`RWin` wake hotkey, 1-click migration, rollback-proof signed auto-updates, and preserving macOS permissions across upgrades.
+This guide covers installing **Lumen v0.13.0** on **macOS** and **Windows**, live 8-language UI switching, the 3-step first-run onboarding card, macOS System Permissions center, double-tap modifier & Windows standalone `Win`/`RWin` wake hotkeys, dedicated clipboard hotkey, 1-click migration, rollback-proof signed auto-updates, and preserving macOS permissions across upgrades.
 
 ---
 
@@ -10,7 +10,7 @@ This guide covers installing **Lumen v0.12.0** on **macOS** and **Windows**, liv
 
 | Platform | Minimum OS | Architecture & Native Stack |
 | :--- | :--- | :--- |
-| **macOS** | **macOS 14 Sonoma** or later | Apple Silicon (M1 or newer) · Rust core + native AppKit / SwiftUI |
+| **macOS** | **macOS 14 Sonoma** or later | Universal (Apple Silicon arm64 primary + Intel x86_64 community support) · Rust core + native AppKit / SwiftUI |
 | **Windows** | **Windows 10 (1809+) / Windows 11** | x64 · Rust core + native Win32 / Microsoft Edge WebView2 Evergreen Runtime |
 
 ---
@@ -20,7 +20,7 @@ This guide covers installing **Lumen v0.12.0** on **macOS** and **Windows**, liv
 ### macOS
 
 #### Option A: Direct Download (Recommended)
-1. Download **`Lumen-macos-arm64.dmg`** (or `.zip`) from [GitHub Releases](https://github.com/Surfire/Lumen/releases/latest).
+1. Download **`Lumen-macos-universal.dmg`** (or `.zip`) from [GitHub Releases](https://github.com/Surfire/Lumen/releases/latest).
 2. Optional checksum verification using `SHA256SUMS.txt` from the same release:
    ```sh
    shasum -a 256 -c SHA256SUMS.txt
@@ -75,7 +75,7 @@ To take over **`⌘Space`** from Spotlight on macOS:
 2. Open Lumen Settings (`⌘,`) → **General → Global Hotkey**, click **Record…**, and press `⌘Space`.
 3. Lumen tests real shortcut registration directly with macOS without pre-banning `⌘Space`.
 
-> On Windows Remote Desktop (RDP) or if you prefer Raycast-style single-key wake, open Settings (`Ctrl+,`) → **General** and switch to `Ctrl+Space`, `Alt+Q`, or record a standalone **`Win` / `RWin`** tap (suppresses the Start Menu on clean short tap while preserving all `Win+E`/`D`/`L`/`V`/`Shift+S`/`Tab` system combos).
+> **Double-Tap Modifier Wake & Dedicated Clipboard Hotkey (`v0.13.0`)**: On macOS choose double-tap **`Ctrl` / `Option` / `Shift` / `Cmd`** (requires Accessibility), and on Windows choose double-tap **`Ctrl` / `Alt` / `Shift` / `Win`** or a standalone **`Win` / `RWin`** tap (driven by a shared pure-Rust tap state machine that never breaks `Ctrl+C`/`Ctrl+V` or `Win+E`/`D`/`L`/`V`/`Shift+S`/`Tab`). You can also bind a separate **Clipboard Hotkey** under **Settings → General → Clipboard History** for direct prefix-free access.
 
 ### Step 2: Manage Permissions via the System Permissions Card (macOS)
 Lumen follows a **minimal-permission design**. Whole-disk search, previews, Snippets, Dictionary, bookmarks, and currency math work immediately with zero extra permissions. Open **Settings (`⌘,`) → General** to see live status badges and 1-click grant buttons in the **System Permissions** card (auto-refreshes when returning to Lumen):
